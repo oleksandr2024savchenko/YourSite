@@ -49,7 +49,7 @@ export default function ValueProposition() {
               href={withLocale("/ueber-uns/", locale)}
               className="mt-6 inline-flex text-sm font-medium text-accent-dark hover:text-charcoal"
             >
-              {locale === "de" ? "Mehr über ClearPoint" : "More about ClearPoint"}
+              {locale === "de" ? "Mehr über Takt" : "More about Takt"}
             </Link>
           </Reveal>
         </div>

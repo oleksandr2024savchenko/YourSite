@@ -51,7 +51,7 @@ export default function ContactForm({
       website: form.website,
       projectType: form.projectType,
       message: form.message,
-      _subject: `ClearPoint: ${form.projectType || "Anfrage"}`,
+      _subject: `Takt: ${form.projectType || "Anfrage"}`,
       _template: "table",
       _captcha: "false",
     };

@@ -1,4 +1,4 @@
-export const SITE_NAME = "ClearPoint";
+export const SITE_NAME = "Takt";
 
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -16,7 +16,7 @@ export const CONTACT_WHATSAPP = "431234567890";
 /** Consistent NAP: service-area business in Vienna, no fake office street. */
 export const NAP = {
   name: SITE_NAME,
-  legalName: "ClearPoint",
+  legalName: "Takt",
   city: "Wien",
   region: "Wien",
   country: "Österreich",

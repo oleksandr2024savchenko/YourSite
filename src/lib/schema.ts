@@ -27,7 +27,7 @@ export function localBusinessJsonLd() {
     },
     priceRange: "€€",
     description:
-      "ClearPoint entwickelt professionelle Websites für Unternehmen in Wien – von der Onepage Website bis zum Online-Shop, inklusive SEO, Performance und DSGVO.",
+      "Takt entwickelt professionelle Websites für Unternehmen in Wien – von der Onepage Website bis zum Online-Shop, inklusive SEO, Performance und DSGVO.",
   };
 }
 

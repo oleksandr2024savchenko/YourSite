@@ -57,11 +57,11 @@ export function metadataForPage(locale: Locale, segments?: string[]): Metadata {
       return pageMetadata({
         locale,
         path: "/services/",
-        title: locale === "de" ? "Leistungen Wien | ClearPoint" : "Services Vienna | ClearPoint",
+        title: locale === "de" ? "Leistungen Wien | Takt" : "Services Vienna | Takt",
         description:
           locale === "de"
-            ? "Alle Website-Leistungen von ClearPoint in Wien: Business Website, Onepage, Landing Page, Relaunch, Shop und Wartung."
-            : "All ClearPoint website services in Vienna: business site, one-pager, landing page, relaunch, shop and maintenance.",
+            ? "Alle Website-Leistungen von Takt in Wien: Business Website, Onepage, Landing Page, Relaunch, Shop und Wartung."
+            : "All Takt website services in Vienna: business site, one-pager, landing page, relaunch, shop and maintenance.",
       });
     case "service": {
       const target = oldServiceRedirects[page.slug] ?? page.slug;
@@ -99,7 +99,7 @@ export function metadataForPage(locale: Locale, segments?: string[]): Metadata {
       return pageMetadata({
         locale,
         path: "/blog/",
-        title: locale === "de" ? "Blog | ClearPoint Wien" : "Blog | ClearPoint Vienna",
+        title: locale === "de" ? "Blog | Takt Wien" : "Blog | Takt Vienna",
         description:
           locale === "de"
             ? "Artikel zu Website-Kosten, Relaunch, SEO, DSGVO und Online-Shops in Wien."
@@ -140,7 +140,7 @@ export function metadataForPage(locale: Locale, segments?: string[]): Metadata {
       return pageMetadata({
         locale,
         path: "/danke/",
-        title: locale === "de" ? "Danke | ClearPoint" : "Thank you | ClearPoint",
+        title: locale === "de" ? "Danke | Takt" : "Thank you | Takt",
         description: locale === "de" ? "Ihre Anfrage ist angekommen." : "Your enquiry has arrived.",
       });
     default:

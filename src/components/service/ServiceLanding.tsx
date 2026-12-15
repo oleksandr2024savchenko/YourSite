@@ -88,7 +88,7 @@ export default function ServiceLanding({
             <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-7">
                 <p className="text-sm font-medium text-accent-dark">
-                  ClearPoint · Wien
+                  Takt · Wien
                 </p>
                 <h1 className="mt-4 text-[1.75rem] leading-[1.2] font-semibold tracking-tight break-words text-charcoal sm:text-4xl sm:leading-tight lg:text-[2.75rem] lg:leading-[1.15]">
                   {tx(page.h1, locale)}

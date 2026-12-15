@@ -1,5 +1,6 @@
 "use client";
 
+import BrandMark from "./BrandMark";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageProvider";
@@ -44,11 +45,9 @@ export default function Footer() {
         <div className="grid grid-cols-2 gap-8 sm:gap-12 md:grid-cols-2 lg:grid-cols-5">
           <div className="col-span-2 md:col-span-1 lg:col-span-2">
             <Link href={withLocale("/", locale)} className="inline-flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-accent-soft">
-                <span className="h-2.5 w-2.5 rounded-full bg-accent-deep" />
-              </span>
+              <BrandMark />
               <span className="text-lg font-semibold tracking-tight text-charcoal">
-                ClearPoint
+                Takt
               </span>
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
@@ -100,7 +99,7 @@ export default function Footer() {
 
         <div className="mt-14 flex flex-col items-start justify-between gap-3 border-t border-border pt-8 sm:flex-row sm:items-center">
           <p className="text-sm text-muted">
-            © {year} ClearPoint. {t.footer.copyright}
+            © {year} Takt. {t.footer.copyright}
           </p>
           <p className="text-sm text-muted">
             {tx(ui.common.cityCountry, locale)}

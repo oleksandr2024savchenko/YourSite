@@ -3,9 +3,9 @@ export type Locale = "en" | "de";
 export const dictionaries = {
   en: {
     meta: {
-      title: "Have a website built in Vienna | ClearPoint",
+      title: "Have a website built in Vienna | Takt",
       description:
-        "ClearPoint builds professional websites in Vienna – one-pagers, business sites, relaunches and shops. Fixed prices, SEO basics, mobile first, GDPR.",
+        "Takt builds professional websites in Vienna – one-pagers, business sites, relaunches and shops. Fixed prices, SEO basics, mobile first, GDPR.",
     },
     nav: {
       services: "Services",
@@ -22,10 +22,10 @@ export const dictionaries = {
       closeMenu: "Close menu",
     },
     hero: {
-      brand: "ClearPoint",
+      brand: "Takt",
       headline: "Have a website built in Vienna – sites that win customers.",
       subheadline:
-        "ClearPoint plans, designs and builds websites for companies, independents and local businesses in Vienna – from the first idea to launch.",
+        "Takt plans, designs and builds websites for companies, independents and local businesses in Vienna – from the first idea to launch.",
       primaryCta: "Free Initial Consultation",
       secondaryCta: "View Services",
       imageCaption: "Vienna, Austria",
@@ -54,7 +54,7 @@ export const dictionaries = {
         "Your website is not just a business card. It can be an important part of your sales.",
     },
     about: {
-      eyebrow: "Why ClearPoint",
+      eyebrow: "Why Takt",
       title: "Why companies work with us",
       description:
         "We combine modern design, clear communication and websites that present your company professionally and reach new customers.",
@@ -180,7 +180,7 @@ export const dictionaries = {
         "Practice, law firm, trades: how we solve typical briefs from Vienna. Switch between before and after yourself.",
       voicesTitle: "Client voices",
       voicesDescription:
-        "What clients say about working with ClearPoint – in their own words.",
+        "What clients say about working with Takt – in their own words.",
       viewProject: "View project",
       viewAll: "View all work",
       cta: "Discuss a project",
@@ -312,9 +312,9 @@ export const dictionaries = {
       contactHint: "Or write to us directly:",
       mailSubject: "Enquiry",
       mailIntro:
-        "Hello ClearPoint team,\n\nI would like to order the following package:",
+        "Hello Takt team,\n\nI would like to order the following package:",
       mailQuestionIntro:
-        "Hello ClearPoint team,\n\nI have a question about the following package:",
+        "Hello Takt team,\n\nI have a question about the following package:",
       mailFields:
         "\n\nMy company:\nMy website (if any):\nMy goal:\n\nBest regards,",
       items: {
@@ -650,9 +650,9 @@ export const dictionaries = {
   },
   de: {
     meta: {
-      title: "Website erstellen lassen Wien | ClearPoint",
+      title: "Website erstellen lassen Wien | Takt",
       description:
-        "ClearPoint erstellt Websites in Wien – Onepage, Business Website, Relaunch und Shop. Fixpreis, SEO-Basis, Mobile First, DSGVO. Start ab 699 €.",
+        "Takt erstellt Websites in Wien – Onepage, Business Website, Relaunch und Shop. Fixpreis, SEO-Basis, Mobile First, DSGVO. Start ab 699 €.",
     },
     nav: {
       services: "Leistungen",
@@ -669,10 +669,10 @@ export const dictionaries = {
       closeMenu: "Menü schließen",
     },
     hero: {
-      brand: "ClearPoint",
+      brand: "Takt",
       headline: "Website erstellen lassen in Wien – Seiten, die Kunden gewinnen.",
       subheadline:
-        "ClearPoint plant, gestaltet und entwickelt Websites für Unternehmen, Selbstständige und lokale Betriebe in Wien – von der ersten Idee bis zum Launch.",
+        "Takt plant, gestaltet und entwickelt Websites für Unternehmen, Selbstständige und lokale Betriebe in Wien – von der ersten Idee bis zum Launch.",
       primaryCta: "Kostenlose Erstberatung",
       secondaryCta: "Leistungen ansehen",
       imageCaption: "Wien, Österreich",
@@ -701,7 +701,7 @@ export const dictionaries = {
         "Ihre Website ist nicht nur eine Visitenkarte. Sie kann ein wichtiger Teil Ihres Vertriebs sein.",
     },
     about: {
-      eyebrow: "Warum ClearPoint",
+      eyebrow: "Warum Takt",
       title: "Warum Unternehmen mit uns zusammenarbeiten",
       description:
         "Wir verbinden modernes Design, klare Kommunikation und Websites, die Ihr Unternehmen professionell präsentieren und neue Kunden erreichen.",
@@ -827,7 +827,7 @@ export const dictionaries = {
         "Praxis, Kanzlei, Handwerk: So lösen wir typische Briefings aus Wien. Schalten Sie selbst zwischen vorher und nachher um.",
       voicesTitle: "Kundenstimmen",
       voicesDescription:
-        "Was Auftraggeber über die Zusammenarbeit mit ClearPoint sagen – in eigenen Worten.",
+        "Was Auftraggeber über die Zusammenarbeit mit Takt sagen – in eigenen Worten.",
       viewProject: "Projekt ansehen",
       viewAll: "Alle Referenzen",
       cta: "Projekt besprechen",
@@ -959,9 +959,9 @@ export const dictionaries = {
       contactHint: "Oder schreiben Sie uns direkt:",
       mailSubject: "Anfrage",
       mailIntro:
-        "Guten Tag ClearPoint Team,\n\nich möchte folgendes Paket beauftragen:",
+        "Guten Tag Takt Team,\n\nich möchte folgendes Paket beauftragen:",
       mailQuestionIntro:
-        "Guten Tag ClearPoint Team,\n\nich habe eine Frage zu folgendem Paket:",
+        "Guten Tag Takt Team,\n\nich habe eine Frage zu folgendem Paket:",
       mailFields:
         "\n\nMein Unternehmen:\nMeine Website (falls vorhanden):\nMein Ziel:\n\nBeste Grüße,",
       items: {

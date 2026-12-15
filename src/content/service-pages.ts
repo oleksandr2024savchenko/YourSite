@@ -190,8 +190,8 @@ export const servicePages: Record<ServiceSlug, ServicePageContent> = {
     slug: "website-erstellen-lassen",
     menuName: c("Website erstellen lassen", "Have a website built"),
     seoTitle: c(
-      "Website erstellen lassen Wien | ClearPoint",
-      "Have a website built in Vienna | ClearPoint",
+      "Website erstellen lassen Wien | Takt",
+      "Have a website built in Vienna | Takt",
     ),
     seoDescription: c(
       "Website erstellen lassen in Wien: Fixpreis, SEO-Basis, Mobile First und DSGVO. Von der Onepage bis zur Business Website – klare Struktur, echte Formulare, Start ab 699 €.",
@@ -206,8 +206,8 @@ export const servicePages: Record<ServiceSlug, ServicePageContent> = {
       "The main starting point if you need a professional website in Vienna – not just a template.",
     ),
     summary: c(
-      "ClearPoint plant, gestaltet und entwickelt Websites für Wiener Unternehmen, Selbstständige und lokale Betriebe. Sie bekommen eine klare Struktur, nachvollziehbare Preise und eine Seite, die Anfragen erzeugen kann – von der ersten Beratung bis zum Launch.",
-      "ClearPoint plans, designs and builds websites for Vienna companies, independents and local businesses. You get a clear structure, transparent prices and a site that can generate enquiries – from the first call to launch.",
+      "Takt plant, gestaltet und entwickelt Websites für Wiener Unternehmen, Selbstständige und lokale Betriebe. Sie bekommen eine klare Struktur, nachvollziehbare Preise und eine Seite, die Anfragen erzeugen kann – von der ersten Beratung bis zum Launch.",
+      "Takt plans, designs and builds websites for Vienna companies, independents and local businesses. You get a clear structure, transparent prices and a site that can generate enquiries – from the first call to launch.",
     ),
     priceFrom: c("ab 699 €", "from €699"),
     timeline: c("7 Tage bis 4 Wochen je nach Paket", "7 days to 4 weeks depending on package"),
@@ -250,7 +250,7 @@ export const servicePages: Record<ServiceSlug, ServicePageContent> = {
       ],
     },
     included: {
-      title: c("Was Sie bei ClearPoint konkret erhalten", "What you actually get with ClearPoint"),
+      title: c("Was Sie bei Takt konkret erhalten", "What you actually get with Takt"),
       items: [
         c("Erstgespräch, Zielklärung und Seitenkonzept", "Discovery call, goal definition and page concept"),
         c("Individuelles Design statt Baukasten-Look", "Custom design instead of a builder look"),
@@ -354,8 +354,8 @@ export const servicePages: Record<ServiceSlug, ServicePageContent> = {
     local: {
       title: c("Website erstellen lassen in Wien – lokal gedacht", "Have a website built in Vienna – with a local focus"),
       text: c(
-        "ClearPoint arbeitet für Wiener Unternehmen und Betriebe in der Umgebung. Wir kennen die Erwartung: klare Leistung, erreichbare Ansprechperson, Impressum und eine Seite, die am Smartphone in der U-Bahn lesbar ist. Deshalb sprechen unsere Leistungsseiten Wien, lokale Betriebe und konkrete Angebote an – nicht allgemeines Webdesign irgendwo.",
-        "ClearPoint works for Vienna companies and businesses nearby. The expectation is clear: a defined offer, a reachable contact, an imprint and a site that is readable on a phone on the subway. That is why our service pages talk about Vienna, local firms and concrete offers – not generic web design anywhere.",
+        "Takt arbeitet für Wiener Unternehmen und Betriebe in der Umgebung. Wir kennen die Erwartung: klare Leistung, erreichbare Ansprechperson, Impressum und eine Seite, die am Smartphone in der U-Bahn lesbar ist. Deshalb sprechen unsere Leistungsseiten Wien, lokale Betriebe und konkrete Angebote an – nicht allgemeines Webdesign irgendwo.",
+        "Takt works for Vienna companies and businesses nearby. The expectation is clear: a defined offer, a reachable contact, an imprint and a site that is readable on a phone on the subway. That is why our service pages talk about Vienna, local firms and concrete offers – not generic web design anywhere.",
       ),
     },
     faq: [
@@ -1252,7 +1252,7 @@ export const servicePages: Record<ServiceSlug, ServicePageContent> = {
       ],
     },
     included: {
-      title: c("Was Wartung bei ClearPoint enthält", "What maintenance at ClearPoint includes"),
+      title: c("Was Wartung bei Takt enthält", "What maintenance at Takt includes"),
       items: [
         c("Regelmäßige Updates der technischen Grundlage", "Regular updates of the technical stack"),
         c("Backups und Wiederanlauf-Hilfe", "Backups and restore help"),

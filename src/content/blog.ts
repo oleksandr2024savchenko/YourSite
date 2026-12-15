@@ -29,7 +29,7 @@ export const blogPosts: BlogPost[] = [
     category: "Website Kosten",
     datePublished: "2026-03-12",
     dateModified: "2026-09-01",
-    author: c("ClearPoint Redaktion", "ClearPoint editorial"),
+    author: c("Takt Redaktion", "Takt editorial"),
     title: c("Was kostet eine Website in Wien?", "What does a website cost in Vienna?"),
     seoTitle: c("Website Kosten Wien: Preise und Beispiele", "Website costs Vienna: prices and examples"),
     description: c(
@@ -52,7 +52,7 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        title: c("Orientierung bei ClearPoint", "Orientation at ClearPoint"),
+        title: c("Orientierung bei Takt", "Orientation at Takt"),
         paragraphs: [
           c(
             "Relaunch ab 699 €, Onepage ab 1.499 €, Landing Page ab 1.799 €, Business Website ab 2.999 €, Online-Shop ab 4.999 €. Das sind Startpreise für einen definierten Rahmen – nicht versteckte Stundenzettel.",
@@ -86,7 +86,7 @@ export const blogPosts: BlogPost[] = [
     category: "Webdesign",
     datePublished: "2026-03-18",
     dateModified: "2026-08-20",
-    author: c("ClearPoint Redaktion", "ClearPoint editorial"),
+    author: c("Takt Redaktion", "Takt editorial"),
     title: c(
       "Website erstellen lassen oder Baukasten nutzen?",
       "Have a website built or use a website builder?",
@@ -136,7 +136,7 @@ export const blogPosts: BlogPost[] = [
     category: "Relaunch",
     datePublished: "2026-04-02",
     dateModified: "2026-08-28",
-    author: c("ClearPoint Redaktion", "ClearPoint editorial"),
+    author: c("Takt Redaktion", "Takt editorial"),
     title: c("Wann lohnt sich ein Website Relaunch?", "When is a website relaunch worth it?"),
     seoTitle: c("Website Relaunch Wien: wann er sich lohnt", "Website relaunch Vienna: when it pays off"),
     description: c(
@@ -180,7 +180,7 @@ export const blogPosts: BlogPost[] = [
     category: "Webdesign",
     datePublished: "2026-04-16",
     dateModified: "2026-09-02",
-    author: c("ClearPoint Redaktion", "ClearPoint editorial"),
+    author: c("Takt Redaktion", "Takt editorial"),
     title: c(
       "One Page Website oder mehrseitige Website?",
       "One-page website or a multi-page website?",
@@ -227,7 +227,7 @@ export const blogPosts: BlogPost[] = [
     category: "SEO",
     datePublished: "2026-05-05",
     dateModified: "2026-08-15",
-    author: c("ClearPoint Redaktion", "ClearPoint editorial"),
+    author: c("Takt Redaktion", "Takt editorial"),
     title: c(
       "Landing Page für Google Ads erstellen lassen",
       "Have a landing page built for Google Ads",
@@ -277,7 +277,7 @@ export const blogPosts: BlogPost[] = [
     category: "Online Shop",
     datePublished: "2026-05-20",
     dateModified: "2026-09-01",
-    author: c("ClearPoint Redaktion", "ClearPoint editorial"),
+    author: c("Takt Redaktion", "Takt editorial"),
     title: c("Online Shop erstellen lassen in Wien", "Have an online shop built in Vienna"),
     seoTitle: c("Online Shop erstellen lassen Wien: Ablauf & Preis", "Online shop in Vienna: process and price"),
     description: c(
@@ -321,15 +321,15 @@ export const blogPosts: BlogPost[] = [
     category: "SEO",
     datePublished: "2026-06-08",
     dateModified: "2026-08-22",
-    author: c("ClearPoint Redaktion", "ClearPoint editorial"),
+    author: c("Takt Redaktion", "Takt editorial"),
     title: c(
       "Was gehört zu einer DSGVO-konformen Website?",
       "What belongs on a GDPR-compliant website?",
     ),
     seoTitle: c("DSGVO Website Österreich: die Pflichtliste", "GDPR website Austria: the required list"),
     description: c(
-      "DSGVO-Website in Österreich: Impressum, Datenschutz, Formular-Einwilligung, Cookies nur mit Consent, keine versteckten Tracker. Was ClearPoint standardmäßig mitliefert.",
-      "GDPR website in Austria: imprint, privacy, form consent, cookies only with consent, no hidden trackers. What ClearPoint ships by default.",
+      "DSGVO-Website in Österreich: Impressum, Datenschutz, Formular-Einwilligung, Cookies nur mit Consent, keine versteckten Tracker. Was Takt standardmäßig mitliefert.",
+      "GDPR website in Austria: imprint, privacy, form consent, cookies only with consent, no hidden trackers. What Takt ships by default.",
     ),
     excerpt: c(
       "DSGVO ist keine Textwüste im Footer. Sie steckt in Formularen, Cookies und der Frage, welche Daten wirklich nötig sind.",
@@ -368,7 +368,7 @@ export const blogPosts: BlogPost[] = [
     category: "Local SEO",
     datePublished: "2026-06-24",
     dateModified: "2026-09-03",
-    author: c("ClearPoint Redaktion", "ClearPoint editorial"),
+    author: c("Takt Redaktion", "Takt editorial"),
     title: c("Wie wichtig ist die Ladezeit für Websites?", "How important is loading time for websites?"),
     seoTitle: c("Website Performance Check Wien: Ladezeit", "Website performance check Vienna: load time"),
     description: c(

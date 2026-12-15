@@ -2,22 +2,22 @@ import { c } from "./copy";
 import { CONTACT_EMAIL, CONTACT_PHONE, NAP, SITE_NAME } from "@/lib/site";
 
 export const aboutPage = {
-  seoTitle: c("Über uns | ClearPoint Wien", "About us | ClearPoint Vienna"),
+  seoTitle: c("Über uns | Takt Wien", "About us | Takt Vienna"),
   seoDescription: c(
-    "ClearPoint ist ein Webstudio in Wien: klare Preise, nachvollziehbarer Prozess, SEO-Basis und DSGVO. Wer die Seiten baut, wie wir arbeiten, warum Unternehmen uns beauftragen.",
-    "ClearPoint is a web studio in Vienna: clear prices, a readable process, SEO basics and GDPR. Who builds the sites, how we work, why companies hire us.",
+    "Takt ist ein Webstudio in Wien: klare Preise, nachvollziehbarer Prozess, SEO-Basis und DSGVO. Wer die Seiten baut, wie wir arbeiten, warum Unternehmen uns beauftragen.",
+    "Takt is a web studio in Vienna: clear prices, a readable process, SEO basics and GDPR. Who builds the sites, how we work, why companies hire us.",
   ),
   h1: c("Websites für Wiener Unternehmen – mit klarem Punkt.", "Websites for Vienna businesses – with a clear point."),
   intro: c(
-    "ClearPoint plant und entwickelt Websites, die ein Angebot verständlich machen und zu einer Anfrage führen. Wir arbeiten für lokale Betriebe, Selbstständige und Unternehmen in Wien und Umgebung – ohne Agenturtheater und ohne Baukasten-Standard.",
-    "ClearPoint plans and builds websites that make an offer understandable and lead to an enquiry. We work for local firms, independents and companies in Vienna and around – without agency theatre and without builder defaults.",
+    "Takt plant und entwickelt Websites, die ein Angebot verständlich machen und zu einer Anfrage führen. Wir arbeiten für lokale Betriebe, Selbstständige und Unternehmen in Wien und Umgebung – ohne Agenturtheater und ohne Baukasten-Standard.",
+    "Takt plans and builds websites that make an offer understandable and lead to an enquiry. We work for local firms, independents and companies in Vienna and around – without agency theatre and without builder defaults.",
   ),
   who: {
     title: c("Wer wir sind", "Who we are"),
     paragraphs: [
       c(
-        "ClearPoint ist ein kompaktes Studio, keine anonyme Produktionskette. Projekte laufen mit einer klaren Ansprechperson: von der Struktur über Design und Umsetzung bis zum Launch.",
-        "ClearPoint is a compact studio, not an anonymous production chain. Projects run with one clear counterpart: from structure through design and build to launch.",
+        "Takt ist ein kompaktes Studio, keine anonyme Produktionskette. Projekte laufen mit einer klaren Ansprechperson: von der Struktur über Design und Umsetzung bis zum Launch.",
+        "Takt is a compact studio, not an anonymous production chain. Projects run with one clear counterpart: from structure through design and build to launch.",
       ),
       c(
         "Wir bauen keine Universallösungen für jede Branche der Welt. Der Fokus liegt auf Unternehmen, deren Kundschaft in Österreich sucht, vergleicht und dann schreibt oder anruft.",
@@ -40,7 +40,7 @@ export const aboutPage = {
   },
   founder: {
     title: c("Studioleitung", "Studio lead"),
-    name: "ClearPoint",
+    name: "Takt",
     role: c("Konzept, Design und Umsetzung", "Concept, design and build"),
     text: c(
       "Verantwortlich für den roten Faden: Was die Seite sagen soll, wie sie aufgebaut ist und wie sie technisch hält. Für Fotos und Teamseiten setzen wir auf ehrliche Darstellung – ohne Stock-Gesichter als angebliche Mitarbeitende.",
@@ -63,10 +63,10 @@ export const aboutPage = {
 };
 
 export const referencesPage = {
-  seoTitle: c("Referenzen | ClearPoint Wien", "Work | ClearPoint Vienna"),
+  seoTitle: c("Referenzen | Takt Wien", "Work | Takt Vienna"),
   seoDescription: c(
-    "Referenzen von ClearPoint in Wien: ausgewählte Websites und Stimmen von Auftraggebern. Business Website, Onepage, Relaunch und Shop.",
-    "Work from ClearPoint in Vienna: selected websites and client voices. Business sites, one-pagers, relaunches and shops.",
+    "Referenzen von Takt in Wien: ausgewählte Websites und Stimmen von Auftraggebern. Business Website, Onepage, Relaunch und Shop.",
+    "Work from Takt in Vienna: selected websites and client voices. Business sites, one-pagers, relaunches and shops.",
   ),
   h1: c("Referenzen – Websites mit klarem Punkt.", "Work – websites with a clear point."),
   intro: c(
@@ -76,17 +76,17 @@ export const referencesPage = {
 };
 
 export const contactPage = {
-  seoTitle: c("Kontakt | ClearPoint Wien", "Contact | ClearPoint Vienna"),
+  seoTitle: c("Kontakt | Takt Wien", "Contact | Takt Vienna"),
   seoDescription: c(
-    "Kontakt zu ClearPoint in Wien: Formular, E-Mail, Telefon. Servicegebiet Wien und Umgebung, Termine nach Vereinbarung, Antwort in 24 Stunden.",
-    "Contact ClearPoint in Vienna: form, email, phone. Service area Vienna and around, appointments on request, reply within 24 hours.",
+    "Kontakt zu Takt in Wien: Formular, E-Mail, Telefon. Servicegebiet Wien und Umgebung, Termine nach Vereinbarung, Antwort in 24 Stunden.",
+    "Contact Takt in Vienna: form, email, phone. Service area Vienna and around, appointments on request, reply within 24 hours.",
   ),
   h1: c("Kontakt – wir antworten innerhalb von 24 Stunden", "Contact – we reply within 24 hours"),
   intro: c(
     "Schildern Sie kurz Ihr Projekt. Sie erhalten eine Rückmeldung mit nächsten Schritten – unverbindlich.",
     "Briefly describe your project. You get a reply with next steps – no obligation.",
   ),
-  napTitle: c("ClearPoint in Wien", "ClearPoint in Vienna"),
+  napTitle: c("Takt in Wien", "Takt in Vienna"),
   area: c(NAP.areaServed, "Vienna and surrounding area"),
   hours: c(NAP.hours, "Appointments by arrangement"),
   mapNote: c(
@@ -116,7 +116,7 @@ export const pricingPage = {
 };
 
 export const websiteCheckPage = {
-  seoTitle: c("Kostenloser Website Check Wien | ClearPoint", "Free website check Vienna | ClearPoint"),
+  seoTitle: c("Kostenloser Website Check Wien | Takt", "Free website check Vienna | Takt"),
   seoDescription: c(
     "Kostenloser Website Check in Wien: Technik, SEO, Mobile und Conversion. Plus Tools für Performance, Sichtbarkeit und Barrierearmut – und eine professionelle Einschätzung.",
     "Free website check in Vienna: technology, SEO, mobile and conversion. Plus tools for performance, visibility and accessibility – and a professional review.",
@@ -163,10 +163,10 @@ export const websiteCheckPage = {
 
 export const legalPages = {
   impressum: {
-    seoTitle: c("Impressum | ClearPoint", "Imprint | ClearPoint"),
+    seoTitle: c("Impressum | Takt", "Imprint | Takt"),
     seoDescription: c(
-      "Impressum von ClearPoint, Wien: Name, Kontakt, Servicegebiet, E-Mail und Telefon – Pflichtangaben nach österreichischem Recht.",
-      "Imprint of ClearPoint, Vienna: name, contact, service area, email and phone – mandatory information under Austrian law.",
+      "Impressum von Takt, Wien: Name, Kontakt, Servicegebiet, E-Mail und Telefon – Pflichtangaben nach österreichischem Recht.",
+      "Imprint of Takt, Vienna: name, contact, service area, email and phone – mandatory information under Austrian law.",
     ),
     h1: c("Impressum", "Imprint"),
     blocks: [
@@ -201,10 +201,10 @@ export const legalPages = {
     ],
   },
   datenschutz: {
-    seoTitle: c("Datenschutz | ClearPoint", "Privacy | ClearPoint"),
+    seoTitle: c("Datenschutz | Takt", "Privacy | Takt"),
     seoDescription: c(
-      "Datenschutzerklärung von ClearPoint: welche Daten das Anfrageformular erhebt, Rechtsgrundlagen, Speicherdauer und Ihre Rechte nach DSGVO.",
-      "Privacy policy of ClearPoint: which data the enquiry form collects, legal bases, retention and your GDPR rights.",
+      "Datenschutzerklärung von Takt: welche Daten das Anfrageformular erhebt, Rechtsgrundlagen, Speicherdauer und Ihre Rechte nach DSGVO.",
+      "Privacy policy of Takt: which data the enquiry form collects, legal bases, retention and your GDPR rights.",
     ),
     h1: c("Datenschutzerklärung", "Privacy policy"),
     blocks: [
@@ -253,18 +253,18 @@ export const legalPages = {
     ],
   },
   agb: {
-    seoTitle: c("AGB | ClearPoint", "Terms | ClearPoint"),
+    seoTitle: c("AGB | Takt", "Terms | Takt"),
     seoDescription: c(
-      "Allgemeine Geschäftsbedingungen von ClearPoint: Ablauf, Fixpreis, Zahlung 50/50, Nutzungsrechte, Mitwirkung und Haftung für Webprojekte.",
-      "Terms and conditions of ClearPoint: process, fixed price, 50/50 payment, usage rights, cooperation and liability for web projects.",
+      "Allgemeine Geschäftsbedingungen von Takt: Ablauf, Fixpreis, Zahlung 50/50, Nutzungsrechte, Mitwirkung und Haftung für Webprojekte.",
+      "Terms and conditions of Takt: process, fixed price, 50/50 payment, usage rights, cooperation and liability for web projects.",
     ),
     h1: c("Allgemeine Geschäftsbedingungen", "Terms and conditions"),
     blocks: [
       {
         title: c("Geltung", "Scope"),
         text: c(
-          "Diese Bedingungen gelten für die Planung, Gestaltung und Entwicklung von Websites durch ClearPoint, soweit im Einzelangebot nichts Abweichendes steht.",
-          "These terms apply to planning, design and development of websites by ClearPoint unless the individual quote says otherwise.",
+          "Diese Bedingungen gelten für die Planung, Gestaltung und Entwicklung von Websites durch Takt, soweit im Einzelangebot nichts Abweichendes steht.",
+          "These terms apply to planning, design and development of websites by Takt unless the individual quote says otherwise.",
         ),
       },
       {

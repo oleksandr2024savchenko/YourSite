@@ -34,7 +34,7 @@ export default function AboutView({ locale }: { locale: Locale }) {
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
             <div>
               <p className="text-sm font-medium text-accent-dark">
-                ClearPoint · Wien
+                Takt · Wien
               </p>
               <h1 className="mt-4 text-3xl font-semibold tracking-tight break-words text-charcoal sm:text-4xl">
                 {tx(page.h1, locale)}

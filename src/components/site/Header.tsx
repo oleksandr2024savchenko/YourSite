@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
+import BrandMark from "./BrandMark";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, type Variants } from "framer-motion";
@@ -150,11 +151,9 @@ export default function Header() {
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/90 pt-[env(safe-area-inset-top,0px)] backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href={withLocale("/", locale)} className="group flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-accent-soft transition-all duration-300 group-hover:bg-accent/25">
-            <span className="h-2.5 w-2.5 rounded-full bg-accent-deep" />
-          </span>
+          <BrandMark />
           <span className="text-lg font-semibold tracking-tight text-charcoal">
-            ClearPoint
+            Takt
           </span>
         </Link>
 
