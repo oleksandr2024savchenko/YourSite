@@ -1,4 +1,4 @@
-# ClearPoint — GitHub Pages
+# Takt — website
 
 Static export of the Next.js website for Vienna web projects.
 
@@ -26,9 +26,18 @@ git push origin main
 GitHub Actions builds the site and updates the `gh-pages` branch automatically
 (on pushes to `main` and to the working branch `claude/bold-feynman-52ayl5`).
 The Pages build is a **preview**: it is marked `noindex` so it never competes
-with the main domain in search. Production (clearpoint.at) is deployed only from
-`main` via `deploy-server.yml`.
+with the main domain in search.
+
+## Own server (with backend)
+
+`deploy-server.yml` builds the standalone Next.js server (incl. `/api/lead`,
+which sends enquiries to Telegram) and deploys it on every push to `main` and
+the working branch. It skips itself until the repository secret
+`DEPLOY_SSH_KEY` exists. One-time server setup: `deploy/server-setup.sh`.
+`TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` live only on the server, in
+`/etc/takt/takt.env`. Test address: https://141-94-204-160.sslip.io
 
 ## Contact form
 
-Enquiry forms post to FormSubmit (`hello@clearpoint.at`). The first submission sends a confirmation mail that must be approved once.
+On the own server the form posts to `/api/lead` (Telegram). The GitHub Pages
+preview posts to FormSubmit (`hello@clearpoint.at`). The first submission sends a confirmation mail that must be approved once.

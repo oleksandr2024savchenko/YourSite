@@ -2,12 +2,17 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import type { Locale } from "@/i18n/dictionary";
 import { ui } from "@/content/ui";
 import { tx } from "@/content/copy";
 import { CONTACT_EMAIL, FORM_ENDPOINT } from "@/lib/site";
 import { withLocale } from "@/lib/routes";
+import { HONEYPOT_FIELD } from "@/lib/lead";
+
+/** Own backend (Telegram) on the server; empty on the static preview, which uses FormSubmit. */
+const LEAD_ENDPOINT = process.env.NEXT_PUBLIC_LEAD_ENDPOINT ?? "";
 
 const fieldClass =
   "w-full rounded-2xl border border-border bg-surface px-4 py-3 text-base text-charcoal transition-all duration-300 placeholder:text-muted/70 focus:border-accent focus:ring-2 focus:ring-accent/30 focus:outline-none md:text-sm";
@@ -23,6 +28,9 @@ export default function ContactForm({
   compact?: boolean;
 }) {
   const copy = ui.form;
+  const pathname = usePathname();
+  const [startedAt] = useState(() => Date.now());
+  const [honeypot, setHoneypot] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">(
     "idle",
   );
@@ -44,20 +52,33 @@ export default function ContactForm({
     if (!form.dsgvo) return;
     setStatus("sending");
 
-    const payload = {
+    const fields = {
       name: form.name,
       email: form.email,
       company: form.company,
       website: form.website,
       projectType: form.projectType,
       message: form.message,
-      _subject: `Takt: ${form.projectType || "Anfrage"}`,
-      _template: "table",
-      _captcha: "false",
     };
+    const payload = LEAD_ENDPOINT
+      ? {
+          ...fields,
+          kind: "contact",
+          locale,
+          consent: form.dsgvo,
+          page: pathname,
+          startedAt,
+          [HONEYPOT_FIELD]: honeypot,
+        }
+      : {
+          ...fields,
+          _subject: `Takt: ${form.projectType || "Anfrage"}`,
+          _template: "table",
+          _captcha: "false",
+        };
 
     try {
-      const response = await fetch(FORM_ENDPOINT, {
+      const response = await fetch(LEAD_ENDPOINT || FORM_ENDPOINT, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -105,7 +126,17 @@ export default function ContactForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className={compact ? "" : "space-y-4"}>
+    <form onSubmit={handleSubmit} className={`relative ${compact ? "" : "space-y-4"}`}>
+      {/* Honeypot: hidden from people, bots fill it in. */}
+      <div aria-hidden="true" className="absolute top-0 left-0 h-px w-px overflow-hidden opacity-0">
+        <input
+          name={HONEYPOT_FIELD}
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+        />
+      </div>
       <div className={compact ? "space-y-4" : "space-y-4"}>
         <div>
           <label htmlFor="lead-name" className={labelClass}>
