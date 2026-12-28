@@ -33,7 +33,8 @@ with the main domain in search.
 `deploy-server.yml` builds the standalone Next.js server (incl. `/api/lead`,
 which sends enquiries to Telegram) and deploys it on every push to `main` and
 the working branch. It skips itself until the repository secret
-`DEPLOY_SSH_KEY` exists. One-time server setup: `deploy/server-setup.sh`.
+`DEPLOY_SSH_KEY` exists. One-time server setup: `deploy/server-setup.sh`
+(works next to an existing Caddy or nginx).
 `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` live only on the server, in
 `/etc/takt/takt.env`. Test address: https://141-94-204-160.sslip.io
 

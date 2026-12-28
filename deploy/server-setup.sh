@@ -6,10 +6,10 @@
 # What it does:
 #   - puts its own Node.js 22 into /opt/takt/node (a system Node stays as it is)
 #   - creates a system user and a systemd service "takt" on 127.0.0.1:3200
-#   - adds ONE nginx site for the free hostname <ip-with-dashes>.sslip.io
-#   - gets a free Let's Encrypt certificate for that hostname
+#   - adds ONE site for the free hostname <ip-with-dashes>.sslip.io, with HTTPS:
+#     to Caddy if the server already runs it, otherwise to nginx
 #   - lets the deploy user restart only this service
-# Existing nginx sites and apps are not modified. Safe to run again.
+# Existing sites and apps are not modified. Safe to run again.
 set -euo pipefail
 
 APP_PORT="${TAKT_PORT:-3200}"
@@ -22,6 +22,7 @@ if [[ $EUID -ne 0 ]]; then echo "Run with sudo: sudo bash $0"; exit 1; fi
 id -u "$DEPLOY_USER" >/dev/null
 
 # --- Safety checks, before anything is changed ------------------------------
+command -v ss >/dev/null || { echo "!! The tool \"ss\" (package iproute2) is missing. Nothing was changed."; exit 1; }
 port_users() { ss -Hltnp "sport = :$1"; }
 
 if [[ -n "$(port_users "$APP_PORT")" ]] && ! systemctl is-active --quiet takt; then
@@ -29,25 +30,51 @@ if [[ -n "$(port_users "$APP_PORT")" ]] && ! systemctl is-active --quiet takt; t
   echo "   Nothing was changed. Rerun with a free port: sudo TAKT_PORT=3201 bash $0"
   exit 1
 fi
+
+stop_unchanged() { echo "   Nothing was changed. Send this output to Claude."; exit 1; }
+
+# Which web server owns the public ports?
+WEB=nginx
+if [[ "$(port_users 80; port_users 443)" == *'"caddy"'* ]]; then WEB=caddy; fi
 for port in 80 443; do
-  if port_users "$port" | grep -v nginx | grep -q .; then
-    echo "!! Port $port is used by something other than nginx:"; port_users "$port"
-    echo "   Nothing was changed. Send this output to Claude."
-    exit 1
+  if port_users "$port" | grep -v "\"$WEB\"" | grep -q .; then
+    echo "!! Port $port is used by something other than $WEB:"; port_users "$port"
+    stop_unchanged
   fi
 done
-if command -v nginx >/dev/null && ! nginx -t 2>/dev/null; then
+echo "==> Web server: $WEB"
+
+if [[ $WEB == caddy ]]; then
+  caddy_pid=$( { port_users 80; port_users 443; } | grep -o 'pid=[0-9]*' | head -1 | cut -d= -f2)
+  caddy_args=$(tr '\0' ' ' < "/proc/$caddy_pid/cmdline")
+  # Only the standard setup is edited: caddy.service that reads a Caddyfile
+  CADDYFILE=$(grep -oP -- '--config[ =]\K\S+' <<< "$caddy_args" || true)
+  if ! grep -q 'caddy\.service' "/proc/$caddy_pid/cgroup" || [[ $CADDYFILE != /*Caddyfile || ! -f $CADDYFILE ]] \
+     || grep -q -- '--resume' <<< "$caddy_args"; then
+    echo "!! Caddy does not run in the standard way, so its configuration is left alone."
+    echo "   command: $caddy_args"
+    echo "   service: $(cat "/proc/$caddy_pid/cgroup")"
+    stop_unchanged
+  fi
+  CADDY_BIN=$(command -v caddy || readlink "/proc/$caddy_pid/exe")
+  # "adapt" only parses; "validate" would open Caddy's log files as root
+  if ! "$CADDY_BIN" adapt --config "$CADDYFILE" --adapter caddyfile >/dev/null; then
+    echo "!! The existing $CADDYFILE could not be checked."
+    stop_unchanged
+  fi
+elif command -v nginx >/dev/null && ! nginx -t 2>/dev/null; then
   echo "!! The existing nginx configuration has errors:"; nginx -t || true
-  echo "   Nothing was changed. Send this output to Claude."
-  exit 1
+  stop_unchanged
 fi
 
 # --- Packages ----------------------------------------------------------------
-echo "==> Installing nginx, certbot, rsync (if missing)"
+packages=(rsync curl ca-certificates xz-utils)
+if [[ $WEB == nginx ]]; then packages+=(nginx certbot python3-certbot-nginx); fi
+echo "==> Installing if missing: ${packages[*]}"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
 # --no-upgrade: leave versions that other apps already rely on alone
-apt-get install -y -qq --no-upgrade nginx certbot python3-certbot-nginx rsync curl ca-certificates xz-utils >/dev/null
+apt-get install -y -qq --no-upgrade "${packages[@]}" >/dev/null
 
 # --- Private Node.js 22 ------------------------------------------------------
 if [[ ! -x $APP_DIR/node/bin/node ]]; then
@@ -121,7 +148,53 @@ visudo -cf "$sudoers" >/dev/null
 install -m 440 -o root -g root "$sudoers" /etc/sudoers.d/takt-deploy
 rm -f "$sudoers"
 
-# --- nginx site (only for this hostname) ---------------------------------------
+# --- Public site: Caddy ---------------------------------------------------------
+setup_caddy() {
+  local backup new
+  backup="$CADDYFILE.before-takt.$(date +%Y%m%d-%H%M%S)"
+  cp -p "$CADDYFILE" "$backup"
+  new=$(mktemp)
+  # Drop our own block from an earlier run, keep everything else as it is
+  sed '/^# >>> takt$/,/^# <<< takt$/d' "$CADDYFILE" > "$new"
+  cat >> "$new" <<CADDY
+
+# >>> takt
+$HOST {
+	request_body {
+		max_size 64KB
+	}
+	reverse_proxy 127.0.0.1:$APP_PORT {
+		header_up X-Real-IP {remote_host}
+	}
+}
+# <<< takt
+CADDY
+  # cat keeps owner and permissions of the original file
+  cat "$new" > "$CADDYFILE"
+  rm -f "$new"
+  # A failed reload keeps the running configuration, so other sites stay online
+  if ! "$CADDY_BIN" adapt --config "$CADDYFILE" --adapter caddyfile >/dev/null || ! systemctl reload caddy; then
+    cat "$backup" > "$CADDYFILE"
+    echo "!! Caddy did not accept the new site. $CADDYFILE was restored, other sites keep running."
+    journalctl -u caddy -n 15 --no-pager || true
+    echo "   Send this output to Claude."
+    exit 1
+  fi
+  echo "    Backup of the previous configuration: $backup"
+
+  echo "==> Waiting for the HTTPS certificate for $HOST"
+  local code
+  for _ in $(seq 1 20); do
+    code=$(curl -s -o /dev/null -m 5 -w '%{http_code}' "https://$HOST/" || true)
+    if [[ $code != 000 ]]; then result="https://$HOST"; return; fi
+    sleep 3
+  done
+  result="https://$HOST  (no certificate yet - send the output below to Claude)"
+  journalctl -u caddy -n 15 --no-pager || true
+}
+
+# --- Public site: nginx ---------------------------------------------------------
+setup_nginx() {
 cat > /etc/nginx/sites-available/takt <<NGINX
 server {
     listen 80;
@@ -151,16 +224,18 @@ if command -v ufw >/dev/null && ufw status | grep -q "Status: active"; then
   ufw allow 'Nginx Full' >/dev/null
 fi
 
-# --- HTTPS ----------------------------------------------------------------------
 echo "==> Requesting a Let's Encrypt certificate for $HOST"
 if certbot --nginx -d "$HOST" --non-interactive --agree-tos --register-unsafely-without-email --keep-until-expiring --redirect; then
   result="https://$HOST"
 else
   result="http://$HOST  (certificate FAILED - send the output above to Claude)"
 fi
+}
+
+"setup_$WEB"
 
 echo
 echo "================ Done ================"
 echo "Address: $result"
-echo "It shows \"502 Bad Gateway\" until the first deploy from GitHub."
+echo "It shows error 502 until the first deploy from GitHub."
 echo "Telegram data: sudo nano $ENV_FILE   then: sudo systemctl restart takt"
