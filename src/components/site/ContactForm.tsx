@@ -1,22 +1,15 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import type { Locale } from "@/i18n/dictionary";
 import { ui } from "@/content/ui";
 import { tx } from "@/content/copy";
-import { CONTACT_EMAIL, FORM_ENDPOINT } from "@/lib/site";
-import { withLocale } from "@/lib/routes";
+import { CONTACT_EMAIL } from "@/lib/site";
 import { HONEYPOT_FIELD } from "@/lib/lead";
-
-/** Own backend (Telegram) on the server; empty on the static preview, which uses FormSubmit. */
-const LEAD_ENDPOINT = process.env.NEXT_PUBLIC_LEAD_ENDPOINT ?? "";
-
-const fieldClass =
-  "w-full rounded-2xl border border-border bg-surface px-4 py-3 text-base text-charcoal transition-all duration-300 placeholder:text-muted/70 focus:border-accent focus:ring-2 focus:ring-accent/30 focus:outline-none md:text-sm";
-const labelClass = "block text-xs font-medium tracking-wide text-charcoal";
+import { submitLead } from "@/lib/submit-lead";
+import { ConsentField, Honeypot, fieldClass, labelClass, revealOnMount } from "./form-parts";
 
 export default function ContactForm({
   locale,
@@ -52,50 +45,19 @@ export default function ContactForm({
     if (!form.dsgvo) return;
     setStatus("sending");
 
-    const fields = {
-      name: form.name,
-      email: form.email,
-      company: form.company,
-      website: form.website,
-      projectType: form.projectType,
-      message: form.message,
-    };
-    const payload = LEAD_ENDPOINT
-      ? {
-          ...fields,
-          kind: "contact",
-          locale,
-          consent: form.dsgvo,
-          page: pathname,
-          startedAt,
-          [HONEYPOT_FIELD]: honeypot,
-        }
-      : {
-          ...fields,
-          _subject: `Takt: ${form.projectType || "Anfrage"}`,
-          _template: "table",
-          _captcha: "false",
-        };
-
-    try {
-      const response = await fetch(LEAD_ENDPOINT || FORM_ENDPOINT, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
-      if (!response.ok) throw new Error("submit failed");
-      setStatus("success");
-    } catch {
-      setStatus("error");
-    }
+    const { dsgvo, ...fields } = form;
+    const result = await submitLead(
+      fields,
+      { kind: "contact", locale, consent: dsgvo, page: pathname, startedAt },
+      { [HONEYPOT_FIELD]: honeypot },
+      form.projectType || "Anfrage",
+    );
+    setStatus(result.ok ? "success" : "error");
   };
 
   if (status === "success") {
     return (
-      <div className="rounded-2xl border border-accent/40 bg-accent-soft/50 p-8 text-center">
+      <div ref={revealOnMount} role="status" className="rounded-2xl border border-accent/40 bg-accent-soft/50 p-8 text-center">
         <CheckCircle2 className="mx-auto h-10 w-10 text-accent-deep" />
         <h3 className="mt-4 text-xl font-semibold text-charcoal">
           {tx(copy.successTitle, locale)}
@@ -127,16 +89,7 @@ export default function ContactForm({
 
   return (
     <form onSubmit={handleSubmit} className={`relative ${compact ? "" : "space-y-4"}`}>
-      {/* Honeypot: hidden from people, bots fill it in. */}
-      <div aria-hidden="true" className="absolute top-0 left-0 h-px w-px overflow-hidden opacity-0">
-        <input
-          name={HONEYPOT_FIELD}
-          tabIndex={-1}
-          autoComplete="off"
-          value={honeypot}
-          onChange={(e) => setHoneypot(e.target.value)}
-        />
-      </div>
+      <Honeypot value={honeypot} onChange={setHoneypot} />
       <div className={compact ? "space-y-4" : "space-y-4"}>
         <div>
           <label htmlFor="lead-name" className={labelClass}>
@@ -224,24 +177,7 @@ export default function ContactForm({
             className={`mt-2 resize-none ${fieldClass}`}
           />
         </div>
-        <label className="flex items-start gap-3 text-sm leading-relaxed text-muted">
-          <input
-            type="checkbox"
-            required
-            checked={form.dsgvo}
-            onChange={(e) => update("dsgvo")(e.target.checked)}
-            className="mt-0.5 h-5 w-5 shrink-0 rounded border-border text-accent-deep md:mt-1 md:h-4 md:w-4"
-          />
-          <span>
-            {tx(copy.dsgvo, locale)}{" "}
-            <Link
-              href={withLocale("/datenschutz/", locale)}
-              className="font-medium text-accent-dark underline-offset-2 hover:underline"
-            >
-              {tx(copy.dsgvoLink, locale)}
-            </Link>
-          </span>
-        </label>
+        <ConsentField locale={locale} checked={form.dsgvo} onChange={update("dsgvo")} />
       </div>
 
       {status === "error" && (

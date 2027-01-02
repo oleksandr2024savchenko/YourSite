@@ -12,7 +12,7 @@ export default function StickyCta() {
   const pathname = usePathname();
   const { locale } = useLanguage();
   const path = stripLocale(pathname);
-  if (path === paths.contact || path === paths.danke) return null;
+  if (path === paths.contact || path === paths.websiteCheck || path === paths.danke) return null;
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border/80 bg-background/95 px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] backdrop-blur-sm lg:hidden">

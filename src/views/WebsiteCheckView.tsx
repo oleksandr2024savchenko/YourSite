@@ -1,13 +1,12 @@
 import type { Locale } from "@/i18n/dictionary";
 import SiteShell from "@/components/site/SiteShell";
-import ContactForm from "@/components/site/ContactForm";
+import CheckForm from "@/components/site/CheckForm";
 import { websiteCheckPage } from "@/content/pages";
 import { tx } from "@/content/copy";
 import { ui } from "@/content/ui";
-import { images } from "@/lib/images";
 import JsonLd from "@/components/site/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/schema";
-import { ArrowUpRight, Gauge, Search, ServerCog, Smartphone, Target, type LucideIcon } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Gauge, Search, ServerCog, Smartphone, Target, type LucideIcon } from "lucide-react";
 
 const pillarIcons: LucideIcon[] = [ServerCog, Search, Smartphone, Target];
 
@@ -28,20 +27,14 @@ export default function WebsiteCheckView({ locale }: { locale: Locale }) {
         <section className="hero-atmosphere py-12 sm:py-20">
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
             <div>
-              <h1 className="text-3xl font-semibold tracking-tight break-words text-charcoal sm:text-4xl">
+              <h1 className="text-3xl font-semibold tracking-tight text-balance break-words text-charcoal sm:text-4xl">
                 {tx(page.h1, locale)}
               </h1>
               <p className="mt-5 text-lg text-muted">{tx(page.intro, locale)}</p>
             </div>
-            <img
-              src={images.check}
-              alt={
-                locale === "de"
-                  ? "Analyse einer Website auf Technik, SEO, Mobile und Conversion"
-                  : "Analysing a website for technology, SEO, mobile and conversion"
-              }
-              className="aspect-[4/3] w-full rounded-3xl object-cover lg:aspect-auto lg:h-full"
-            />
+            <div id="check" className="scroll-mt-24 rounded-3xl border border-border bg-surface p-5 shadow-sm sm:p-8">
+              <CheckForm locale={locale} />
+            </div>
           </div>
         </section>
         <section className="py-20">
@@ -92,25 +85,16 @@ export default function WebsiteCheckView({ locale }: { locale: Locale }) {
           </div>
         </section>
         <section className="py-20">
-          <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-            <div>
-              <h2 className="text-2xl font-semibold text-charcoal">
-                {locale === "de"
-                  ? "Professionelle Einschätzung anfragen"
-                  : "Request a professional review"}
-              </h2>
-              <p className="mt-4 text-muted">
-                {locale === "de"
-                  ? "Schicken Sie uns Ihre URL. Wir prüfen die vier Punkte und sagen klar, ob ein Relaunch, eine Landing Page oder erst einmal Technik reicht."
-                  : "Send us your URL. We review the four points and say clearly whether you need a relaunch, a landing page or first a technical fix."}
-              </p>
-            </div>
-            <div className="rounded-3xl border border-border bg-surface p-5 sm:p-8">
-              <ContactForm
-                locale={locale}
-                defaultProject={locale === "de" ? "Website Check" : "Website check"}
-              />
-            </div>
+          <div className="mx-auto max-w-2xl px-4 text-center sm:px-6">
+            <h2 className="text-3xl text-charcoal sm:text-4xl">{tx(page.closingTitle, locale)}</h2>
+            <p className="mt-4 text-muted">{tx(page.closingText, locale)}</p>
+            <a
+              href="#check"
+              className="group mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-accent-dark px-7 py-3.5 text-sm font-medium text-white transition-colors duration-300 hover:bg-charcoal"
+            >
+              {tx(ui.check.submit, locale)}
+              <ArrowUp className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5" />
+            </a>
           </div>
         </section>
       </main>

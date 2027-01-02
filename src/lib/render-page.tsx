@@ -65,7 +65,7 @@ export function metadataForPage(locale: Locale, segments?: string[]): Metadata {
       });
     case "service": {
       const target = oldServiceRedirects[page.slug] ?? page.slug;
-      if (!isServiceSlug(target)) return {};
+      if (!isServiceSlug(target)) return { title: locale === "de" ? "Seite nicht gefunden | Takt" : "Page not found | Takt" };
       const data = getService(target);
       return pageMetadata({
         locale,
@@ -107,7 +107,7 @@ export function metadataForPage(locale: Locale, segments?: string[]): Metadata {
       });
     case "post": {
       const post = getPost(page.slug);
-      if (!post) return {};
+      if (!post) return { title: locale === "de" ? "Seite nicht gefunden | Takt" : "Page not found | Takt" };
       return pageMetadata({
         locale,
         path: `/blog/${post.slug}/`,
@@ -144,7 +144,7 @@ export function metadataForPage(locale: Locale, segments?: string[]): Metadata {
         description: locale === "de" ? "Ihre Anfrage ist angekommen." : "Your enquiry has arrived.",
       });
     default:
-      return {};
+      return { title: locale === "de" ? "Seite nicht gefunden | Takt" : "Page not found | Takt" };
   }
 }
 

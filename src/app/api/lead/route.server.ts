@@ -13,11 +13,10 @@ function rateLimited(ip: string) {
   if (recent.length >= MAX_PER_WINDOW) return true;
   recent.push(now);
   hits.set(ip, recent);
-  if (hits.size > 5000) {
-    for (const [key, times] of hits) {
-      if (times.every((time) => now - time >= WINDOW_MS)) hits.delete(key);
-    }
-  }
+  // Forget the address once its window is over, as the privacy policy promises.
+  setTimeout(() => {
+    if ((hits.get(ip)?.at(-1) ?? 0) <= now) hits.delete(ip);
+  }, WINDOW_MS).unref();
   return false;
 }
 

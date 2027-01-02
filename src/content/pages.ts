@@ -132,6 +132,11 @@ export const websiteCheckPage = {
     { title: c("Mobile", "Mobile"), text: c("Lesbarkeit, Buttons, Menü, Formular auf dem Smartphone.", "Readability, buttons, menu, form on a phone.") },
     { title: c("Conversion", "Conversion"), text: c("Angebot, CTA, Vertrauen, nächster Schritt.", "Offer, CTA, trust, next step.") },
   ],
+  closingTitle: c("Lieber eine klare Antwort als Messwerte?", "Prefer a clear answer over raw numbers?"),
+  closingText: c(
+    "Schicken Sie uns Ihre Adresse. Wir sagen Ihnen, ob ein Relaunch, eine Landing Page oder erst einmal Technik reicht.",
+    "Send us your address. We tell you whether you need a relaunch, a landing page or just a technical fix first.",
+  ),
   toolsTitle: c("Kostenlose Analyse-Tools zum Selbstprüfen", "Free analysis tools to check yourself"),
   tools: [
     {
@@ -148,9 +153,9 @@ export const websiteCheckPage = {
     },
     {
       title: c("Sichtbarkeit Check", "Visibility check"),
-      text: c("Wie Ihre Seite in der mobilen Suche wirken kann.", "How your page can appear in mobile search."),
-      href: "https://search.google.com/test/mobile-friendly?hl=de",
-      cta: c("Mobile-Test öffnen", "Open mobile test"),
+      text: c("Sehen, mit welchen Suchbegriffen Google Ihre Seite zeigt.", "See which search terms Google shows your page for."),
+      href: "https://search.google.com/search-console/about",
+      cta: c("Search Console öffnen", "Open Search Console"),
     },
     {
       title: c("Accessibility Check", "Accessibility check"),
@@ -160,6 +165,17 @@ export const websiteCheckPage = {
     },
   ],
 };
+
+/** How enquiries reach us differs per build, see src/lib/submit-lead.ts. */
+const formDelivery = process.env.NEXT_PUBLIC_LEAD_ENDPOINT
+  ? c(
+      "Ihre Anfrage wird an unseren Server übertragen und uns von dort über den Messenger-Dienst Telegram zugestellt. Dabei können Daten auch außerhalb der EU verarbeitet werden. Zum Schutz vor Missbrauch halten wir Ihre IP-Adresse kurzzeitig im Arbeitsspeicher; sie wird nicht mit der Anfrage zugestellt.",
+      "Your enquiry is sent to our server and delivered to us from there through the messaging service Telegram. Data may also be processed outside the EU. To prevent abuse we keep your IP address in memory for a short time; it is not delivered with the enquiry.",
+    )
+  : c(
+      `Die Zustellung erfolgt über den Formular-Dienst FormSubmit an ${CONTACT_EMAIL}.`,
+      `Delivery uses the FormSubmit service to ${CONTACT_EMAIL}.`,
+    );
 
 export const legalPages = {
   impressum: {
@@ -192,10 +208,10 @@ export const legalPages = {
         ),
       },
       {
-        title: c("EU-Streitschlichtung", "EU dispute resolution"),
+        title: c("Verbraucherstreitbeilegung", "Consumer dispute resolution"),
         text: c(
-          "Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: https://ec.europa.eu/consumers/odr. Wir sind nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.",
-          "The European Commission provides a platform for online dispute resolution (ODR): https://ec.europa.eu/consumers/odr. We are not obliged to take part in dispute procedures before a consumer arbitration board.",
+          "Wir sind nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.",
+          "We are not obliged to take part in dispute procedures before a consumer arbitration board.",
         ),
       },
     ],
@@ -218,15 +234,15 @@ export const legalPages = {
       {
         title: c("Hosting", "Hosting"),
         text: c(
-          "Diese Website wird statisch ausgeliefert. Der jeweilige Hoster verarbeitet dabei technisch notwendige Server-Logfiles (IP-Adresse, Zeitpunkt, User-Agent) zur Bereitstellung und Absicherung des Dienstes, Art. 6 Abs. 1 lit. f DSGVO.",
-          "This website is delivered statically. The host processes technically necessary server log files (IP address, time, user agent) to provide and secure the service, Art. 6(1)(f) GDPR.",
+          "Beim Aufruf dieser Website verarbeiten wir und unser Hoster technisch notwendige Server-Logfiles (IP-Adresse, Zeitpunkt, User-Agent) zur Bereitstellung und Absicherung des Dienstes, Art. 6 Abs. 1 lit. f DSGVO.",
+          "When you open this website, we and our host process technically necessary server log files (IP address, time, user agent) to provide and secure the service, Art. 6(1)(f) GDPR.",
         ),
       },
       {
         title: c("Anfrageformular", "Enquiry form"),
         text: c(
-          `Wenn Sie das Formular nutzen, verarbeiten wir Name, E-Mail, optional Unternehmen, Projekttyp, Nachricht und die Einwilligung zur Verarbeitung. Zweck: Bearbeitung Ihrer Anfrage. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (vorvertraglich) und Art. 6 Abs. 1 lit. a DSGVO (Einwilligung). Die Zustellung erfolgt über den Formular-Dienst FormSubmit an ${CONTACT_EMAIL}. Speicherdauer: solange die Anfrage und gesetzliche Aufbewahrung es erfordern.`,
-          `If you use the form we process name, email, optional company, project type, message and consent. Purpose: handling your enquiry. Legal bases: Art. 6(1)(b) GDPR (pre-contract) and Art. 6(1)(a) GDPR (consent). Delivery uses the FormSubmit service to ${CONTACT_EMAIL}. Retention: as long as the enquiry and legal duties require.`,
+          `Wenn Sie das Formular nutzen, verarbeiten wir die Angaben, die Sie eintragen: Name, E-Mail oder Telefonnummer, Projekttyp, optional Unternehmen, Website-Adresse und Nachricht sowie Ihre Einwilligung. Zweck: Bearbeitung Ihrer Anfrage. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (vorvertraglich) und Art. 6 Abs. 1 lit. a DSGVO (Einwilligung). ${formDelivery.de} Speicherdauer: solange die Anfrage und gesetzliche Aufbewahrung es erfordern.`,
+          `If you use the form we process the details you enter: name, email or phone number, project type, optionally company, website address and message, and your consent. Purpose: handling your enquiry. Legal bases: Art. 6(1)(b) GDPR (pre-contract) and Art. 6(1)(a) GDPR (consent). ${formDelivery.en} Retention: as long as the enquiry and legal duties require.`,
         ),
       },
       {
@@ -234,6 +250,13 @@ export const legalPages = {
         text: c(
           "Kontaktieren Sie uns direkt, verarbeiten wir die dabei übermittelten Daten zur Beantwortung, Art. 6 Abs. 1 lit. b oder f DSGVO.",
           "If you contact us directly we process the data you send in order to reply, Art. 6(1)(b) or (f) GDPR.",
+        ),
+      },
+      {
+        title: c("Externe Inhalte", "External content"),
+        text: c(
+          "Einige Seiten laden Bilder von Unsplash, die Kontaktseite lädt eine Karte von Google Maps. Dabei wird Ihre IP-Adresse an diese Anbieter übertragen, auch in Länder außerhalb der EU.",
+          "Some pages load images from Unsplash, and the contact page loads a map from Google Maps. This transmits your IP address to these providers, also to countries outside the EU.",
         ),
       },
       {
